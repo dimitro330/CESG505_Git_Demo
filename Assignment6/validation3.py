@@ -70,9 +70,12 @@ class TestPlateElement(unittest.TestCase):
             self.assertTrue(np.isclose(test[0].getF2()[0], test[2][0]))  # check F2x
             self.assertTrue(np.isclose(test[0].getF2()[1], test[2][1]))  # cehck F2y
 
-    def test_F3(self):
-        # your job to implement this test
-        raise NotImplementedError
+    def test_F3(self) :# test F3 value
+        for test in self.tests:
+            # get F3 from eact test cases' plate object and compare with test case F3 values
+            # have to use isclose with the two values since there could be rounding errors
+            self.assertTrue(np.isclose(test[0].getF2()[0], test[3][0]))  # check F3x
+            self.assertTrue(np.isclose(test[0].getF2()[1], test[3][1]))  # cehck F3y
 
 if __name__ == '__main__':
     unittest.main()
