@@ -38,24 +38,31 @@ class TestPlateElement(unittest.TestCase):
             X3 = np.array([float(data[4]),float(data[5])])
             params = {'E': float(data[6]), 'nu': float(data[7])} # save plate params
             # nodal displacements
-            U1 = [float(data[8]),float(data[9])]
-            U2 = [float(data[10]),float(data[11])]
-            U3 = [float(data[12]),float(data[13])]
+            U1 = np.array([float(data[8]),float(data[9])])
+            U2 = np.array([float(data[10]),float(data[11])])
+            U3 = np.array([float(data[12]),float(data[13])])
             # nodal forces
-            F1 = [float(data[14]),float(data[15])]
-            F2 = [float(data[16]),float(data[17])]
-            F3 = [float(data[18]),float(data[19])]
+            F1 = np.array([float(data[14]),float(data[15])])
+            F2 = np.array([float(data[16]),float(data[17])])
+            F3 = np.array([float(data[18]),float(data[19])])
             # create plate element constructor for each test case
             Plate = PlateElement(X1,X2,X3,params)
-            # save to self.tests
-            self.tests.append([Plate,U1,U2,U3,F1,F2,F3])
+            # set the nodal displacements of the Plate object
+            Plate.setDisp(U1,U2,U3)
+            # save to self.tests with the test cases' nodal forces
+            self.tests.append([Plate,F1,F2,F3])
             pass   # ... THIS IS YOUR JOB
 
         f.close()
 
-    def test_F1(self):
+    def test_F1(self): # test F1 value
         # your job to implement this test
-        raise NotImplementedError
+        for test in self.tests:
+            # get F1 from eact test cases' plate object and compare with test case F1 values
+            #have to use isclose with the two values since there could be rounding errors
+            self.assertTrue(np.isclose(test[0].getF1()[0],test[1][0])) # check F1x
+            self.assertTrue(np.isclose(test[0].getF1()[1],test[1][1])) # cehck F1y
+
 
     def test_F2(self):
         # your job to implement this test
