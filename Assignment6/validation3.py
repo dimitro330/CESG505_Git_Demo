@@ -56,7 +56,6 @@ class TestPlateElement(unittest.TestCase):
         f.close()
 
     def test_F1(self): # test F1 value
-        # your job to implement this test
         for test in self.tests:
             # get F1 from eact test cases' plate object and compare with test case F1 values
             #have to use isclose with the two values since there could be rounding errors
@@ -64,9 +63,12 @@ class TestPlateElement(unittest.TestCase):
             self.assertTrue(np.isclose(test[0].getF1()[1],test[1][1])) # cehck F1y
 
 
-    def test_F2(self):
-        # your job to implement this test
-        raise NotImplementedError
+    def test_F2(self): # test F2 value
+        for test in self.tests:
+            # get F2 from eact test cases' plate object and compare with test case F2 values
+            # have to use isclose with the two values since there could be rounding errors
+            self.assertTrue(np.isclose(test[0].getF2()[0], test[2][0]))  # check F2x
+            self.assertTrue(np.isclose(test[0].getF2()[1], test[2][1]))  # cehck F2y
 
     def test_F3(self):
         # your job to implement this test
