@@ -3,7 +3,7 @@ HOW TO run this test:
 
 From the command line:
     execute
-    $ python -m unittest -v validation2.py
+    $ python -m unittest -v validation3.py
 
     You may need to execute python3 (or python3.exe on Windows)
 
@@ -16,17 +16,19 @@ From PyCharm:
 
 import unittest
 
-from plateelement import *
-
 class TestPlateElement(unittest.TestCase):
 
     def setUp(self):
         # define sample values
-        f = open('examples.csv','r')
+        try:
+            f = open('examples.csv','r') # reads the validation example data
+        except:
+            raise
 
         # you need to read and organize the test cases
         self.tests = []
-        for line in f:
+        for line in f: # each line contains values for one test case
+            print(line)
             pass   # ... THIS IS YOUR JOB
 
         f.close()
