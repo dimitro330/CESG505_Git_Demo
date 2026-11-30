@@ -52,7 +52,6 @@ class TestPlateElement(unittest.TestCase):
             Plate.setDisp(U1,U2,U3)
             # save to self.tests with the test cases' nodal forces
             self.tests.append([Plate,F1,F2,F3])
-            pass   # ... THIS IS YOUR JOB
 
         f.close()
 
@@ -62,7 +61,6 @@ class TestPlateElement(unittest.TestCase):
             #have to use isclose with the two values since there could be rounding errors
             self.assertTrue(math.isclose(test[0].getF1()[0],test[1][0])) # check F1x
             self.assertTrue(math.isclose(test[0].getF1()[1],test[1][1])) # cehck F1y
-
 
     def test_F2(self): # test F2 value
         for test in self.tests:
