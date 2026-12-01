@@ -60,21 +60,21 @@ class TestPlateElement(unittest.TestCase):
             # get F1 from eact test cases' plate object and compare with test case F1 values
             #have to use isclose with the two values since there could be rounding errors
             self.assertTrue(math.isclose(test[0].getF1()[0],test[1][0])) # check F1x
-            self.assertTrue(math.isclose(test[0].getF1()[1],test[1][1])) # cehck F1y
+            self.assertTrue(math.isclose(test[0].getF1()[1],test[1][1])) # check F1y
 
     def test_F2(self): # test F2 value
         for test in self.tests:
             # get F2 from eact test cases' plate object and compare with test case F2 values
             # have to use isclose with the two values since there could be rounding errors
             self.assertTrue(math.isclose(test[0].getF2()[0], test[2][0]))  # check F2x
-            self.assertTrue(math.isclose(test[0].getF2()[1], test[2][1]))  # cehck F2y
+            self.assertTrue(math.isclose(test[0].getF2()[1], test[2][1]))  # check F2y
 
     def test_F3(self) :# test F3 value
         for test in self.tests:
             # get F3 from eact test cases' plate object and compare with test case F3 values
             # have to use isclose with the two values since there could be rounding errors
             self.assertTrue(math.isclose(test[0].getF3()[0], test[3][0]))  # check F3x
-            self.assertTrue(math.isclose(test[0].getF3()[1], test[3][1]))  # cehck F3y
+            self.assertTrue(math.isclose(test[0].getF3()[1], test[3][1]))  # check F3y
 
 if __name__ == '__main__':
     unittest.main()
